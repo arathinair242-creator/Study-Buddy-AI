@@ -2,19 +2,29 @@
 
 from config import TOP_K
 from knowledge.store import embed, collection
+from knowledge.concepts import clean
 
 
-def retrieve(query, k=TOP_K, source=None):
-    """Return the k chunks closest in meaning to the query (smaller distance = closer)."""
+def _split(value):
+    return [x for x in (value or "").split("|") if x]
+
+
+def retrieve(query, concept=None, k=TOP_K, source=None):
+    """Return the k chunks closest in meaning to the query (smaller distance = closer).
+    If concept is given, only chunks tagged with that concept are returned."""
     if not query or not query.strip():
         return []
-    if collection.count() == 0:
+    total = collection.count()
+    if total == 0:
         return []
 
     where = {"source": source} if source else None
+    wanted = clean(concept) if concept else None
+    fetch = min(k * 4 if wanted else k, total)      # fetch extra, then filter in Python
+
     result = collection.query(
         query_embeddings=embed([query]),
-        n_results=min(k, collection.count()),
+        n_results=fetch,
         where=where,
     )
 
@@ -25,8 +35,13 @@ def retrieve(query, k=TOP_K, source=None):
         result["metadatas"][0],
         result["distances"][0],
     ):
+        meta = dict(meta)
+        meta["concepts"] = _split(meta.get("concepts"))
+        meta["prerequisites"] = _split(meta.get("prerequisites"))
+        if wanted and wanted not in meta["concepts"]:
+            continue
         chunks.append({"chunk_id": cid, "text": text, "distance": round(dist, 3), **meta})
-    return chunks
+    return chunks[:k]
 
 
 if __name__ == "__main__":
@@ -35,4 +50,5 @@ if __name__ == "__main__":
     print(f"Question: {question}\n")
     for i, c in enumerate(retrieve(question), start=1):
         print(f"[{i}] {c['source']} | page {c['page']} | distance {c['distance']}")
+        print(f"    concepts: {c['concepts']}")
         print(f"    {c['text'][:200]}...\n")

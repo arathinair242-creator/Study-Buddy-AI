@@ -1,0 +1,29 @@
+# knowledge/parse.py : read text out of files, page by page
+
+import os
+import pymupdf  # PDF reader (the library we installed as "pymupdf")
+
+
+def read_pdf(path):
+    """Open a PDF and return a list of pages: [{"text": "...", "page": 1}, ...]"""
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"File not found: {path}")
+
+    pages = []
+    doc = pymupdf.open(path)
+    for number, page in enumerate(doc, start=1):   # page numbers start at 1
+        text = page.get_text().strip()
+        if text:                                   # skip pages with no text
+            pages.append({"text": text, "page": number})
+    doc.close()
+    return pages
+
+
+# This block only runs when you start the file directly, so we can test it.
+if __name__ == "__main__":
+    import sys
+    path = sys.argv[1]
+    result = read_pdf(path)
+    print(f"Pages with text: {len(result)}")
+    print("--- First 300 characters of the first page ---")
+    print(result[0]["text"][:300])

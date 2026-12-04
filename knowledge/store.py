@@ -18,6 +18,21 @@ def embed(texts):
     return model.encode(texts, normalize_embeddings=True).tolist()
 
 
+def delete_source(source):
+    """Remove all stored chunks belonging to a given source filename."""
+    if not source:
+        return
+    collection.delete(where={"source": source})
+
+
+def list_sources():
+    """Return sorted list of unique source filenames currently in the library."""
+    if collection.count() == 0:
+        return []
+    data = collection.get(include=["metadatas"])
+    return sorted({m["source"] for m in data["metadatas"] if m and "source" in m})
+
+
 def save_chunks(chunks, batch_size=64):
     """Save chunks into Chroma. Safe to run twice: same chunk_id is replaced, not duplicated."""
     for i in range(0, len(chunks), batch_size):

@@ -8,14 +8,20 @@ def read_pdf(path):
     """Open a PDF and return a list of pages: [{"text": "...", "page": 1}, ...]"""
     if not os.path.exists(path):
         raise FileNotFoundError(f"File not found: {path}")
+    if os.path.getsize(path) == 0:
+        raise ValueError("This PDF file is empty.")
 
     pages = []
     doc = pymupdf.open(path)
-    for number, page in enumerate(doc, start=1):   # page numbers start at 1
-        text = page.get_text().strip()
-        if text:                                   # skip pages with no text
-            pages.append({"text": text, "page": number})
-    doc.close()
+    try:
+        if doc.is_encrypted and not doc.authenticate(""):
+            raise ValueError("This PDF is password-protected. Please upload an unlocked copy.")
+        for number, page in enumerate(doc, start=1):   # page numbers start at 1
+            text = page.get_text().strip()
+            if text:                                   # skip pages with no text
+                pages.append({"text": text, "page": number})
+    finally:
+        doc.close()
     return pages
 
 def read_pptx(path):
@@ -23,6 +29,8 @@ def read_pptx(path):
     The slide number is used as the page number."""
     if not os.path.exists(path):
         raise FileNotFoundError(f"File not found: {path}")
+    if os.path.getsize(path) == 0:
+        raise ValueError("This PowerPoint file is empty.")
 
     from pptx import Presentation
 

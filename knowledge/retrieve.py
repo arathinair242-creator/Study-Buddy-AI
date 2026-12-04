@@ -20,7 +20,7 @@ def retrieve(query, concept=None, k=TOP_K, source=None):
 
     where = {"source": source} if source else None
     wanted = clean(concept) if concept else None
-    fetch = min(k * 4 if wanted else k, total)      # fetch extra, then filter in Python
+    fetch = min(max(k * 10, 50) if wanted else k, total)      # fetch extra, then filter in Python
 
     result = collection.query(
         query_embeddings=embed([query]),

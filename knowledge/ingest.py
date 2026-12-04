@@ -48,7 +48,7 @@ def extract_handwriting_text(image_path):
 def save_reviewed_text(text, source_name):
     """Save the student's corrected text into the library. Returns the number of chunks saved.
     Same pipeline as a PDF: clean -> chunks -> embeddings -> Chroma."""
-    from knowledge.store import save_chunks, collection
+    from knowledge.store import save_chunks, delete_source
 
     text = clean(text or "").strip()
     if not text:
@@ -56,7 +56,7 @@ def save_reviewed_text(text, source_name):
 
     # If this source was saved before, remove the old chunks first,
     # so a shorter corrected text does not leave stale chunks behind.
-    collection.delete(where={"source": source_name})
+    delete_source(source_name)
 
     chunks = make_chunks([{"text": text, "page": 1}], source_name, upload_type="handwritten")
     return save_chunks(chunks)
@@ -72,7 +72,7 @@ def ingest(file_path):
     PDF and slides are saved directly. Photos are only read here; use
     extract_handwriting_text + save_reviewed_text if the student should review the text first."""
     from knowledge.parse import read_pdf, read_pptx
-    from knowledge.store import save_chunks, collection
+    from knowledge.store import save_chunks, delete_source
 
     source = os.path.basename(file_path)
     ext = os.path.splitext(file_path)[1].lower()
@@ -82,7 +82,10 @@ def ingest(file_path):
 
     if not os.path.exists(file_path):
         return fail(f"File not found: {file_path}")
-    if os.path.getsize(file_path) > MAX_FILE_MB * 1024 * 1024:
+    size = os.path.getsize(file_path)
+    if size == 0:
+        return fail("This file is empty. Please upload a file with content.")
+    if size > MAX_FILE_MB * 1024 * 1024:
         return fail(f"This file is larger than {MAX_FILE_MB} MB. Please upload a smaller one.")
 
     try:
@@ -102,10 +105,12 @@ def ingest(file_path):
             pages, upload_type = [{"text": clean(result["text"]), "page": 1}], "handwritten"
         else:
             return fail(f"Unsupported file type '{ext}'. Use PDF, PPTX, JPG, PNG or WEBP.")
+    except ValueError as e:
+        return fail(str(e))
     except Exception as e:
         return fail(f"Could not read this file ({type(e).__name__}). It may be damaged.")
 
-    collection.delete(where={"source": source})      # replace old version, no stale chunks
+    delete_source(source)                            # replace old version, no stale chunks
     chunks = make_chunks(pages, source, upload_type=upload_type)
     return {"chunks_saved": save_chunks(chunks), "source": source, "error": None}
 

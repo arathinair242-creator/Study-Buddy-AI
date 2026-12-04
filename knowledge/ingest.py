@@ -1,0 +1,82 @@
+# knowledge/ingest.py : handwritten photo -> text file to review -> chunks in the library
+
+import os
+import sys
+
+from knowledge.ocr import read_handwriting
+from knowledge.chunk import make_chunks
+
+OCR_DIR = "data/ocr"
+
+
+def ocr_to_file(image_path):
+    """Read a photo and save the text to a .txt file the student can correct."""
+    result = read_handwriting(image_path)
+    if result["error"]:
+        return None, result["error"]
+    os.makedirs(OCR_DIR, exist_ok=True)
+    name = os.path.splitext(os.path.basename(image_path))[0]
+    txt_path = os.path.join(OCR_DIR, name + ".txt")
+    with open(txt_path, "w", encoding="utf-8") as f:
+        f.write(result["text"])
+    return txt_path, None
+
+
+def clean(text):
+    """Remove table lines like | :--- | :--- | and turn table bars into spaces."""
+    lines = [ln for ln in text.splitlines() if not set(ln.strip()) <= set("|:- ")]
+    return "\n".join(lines).replace("|", " ")
+
+
+def ingest_text_file(txt_path, source_name):
+    """Chunk the (corrected) text and save it in the library. Returns the number of chunks."""
+    from knowledge.store import save_chunks
+
+    with open(txt_path, encoding="utf-8") as f:
+        text = clean(f.read()).strip()
+    if not text:
+        return 0
+    chunks = make_chunks([{"text": text, "page": 1}], source_name, upload_type="handwritten")
+    return save_chunks(chunks)
+
+
+# Step A: python -m knowledge.ingest ocr data/samples/hand_page1.jpeg
+# Step B: review and correct the text
+# Step C: run the printed save command
+
+
+def show_save_command(txt_path, source_name):
+    print("After reviewing/correcting the text, save it with:")
+    print(f'python -m knowledge.ingest save "{txt_path}" "{source_name}"')
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["ocr"] and len(sys.argv) in (3, 4):
+        image_path = sys.argv[2]
+        overwrite = len(sys.argv) == 4 and sys.argv[3] == "--overwrite"
+        if len(sys.argv) == 4 and not overwrite:
+            print("Usage:\n  python -m knowledge.ingest ocr <image> [--overwrite]")
+            sys.exit(2)
+
+        name = os.path.splitext(os.path.basename(image_path))[0]
+        txt_path = os.path.join(OCR_DIR, name + ".txt")
+        source_name = os.path.basename(image_path)
+        if os.path.exists(txt_path) and not overwrite:
+            print(f"Transcript already exists; left unchanged: {txt_path}")
+            show_save_command(txt_path, source_name)
+        else:
+            path, error = ocr_to_file(image_path)
+            print("PROBLEM:" if error else "Text saved to:", error or path)
+            if path:
+                show_save_command(path, source_name)
+    elif len(sys.argv) >= 4 and sys.argv[1] == "save":
+        n = ingest_text_file(sys.argv[2], sys.argv[3])
+        from knowledge.store import collection
+
+        print(f"Saved {n} chunks from {sys.argv[3]}. Library now has {collection.count()} chunks.")
+    else:
+        print(
+            "Usage:\n"
+            "  python -m knowledge.ingest ocr <image> [--overwrite]\n"
+            "  python -m knowledge.ingest save <txt file> <source name>"
+        )

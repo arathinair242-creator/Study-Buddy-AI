@@ -7,7 +7,6 @@ from google import genai
 from google.genai import types
 
 from config import GEMINI_MODELS
-from knowledge.answer import prepare, NOT_FOUND
 
 load_dotenv()
 _client = None
@@ -47,6 +46,8 @@ def generate(prompt):
 
 def ask(question):
     """Return {"answer": text, "sources": [{"source": file, "page": n}, ...]}"""
+    from knowledge.answer import prepare, NOT_FOUND
+
     prompt, chunks = prepare(question)
     if prompt is None:                   # notes don't cover it: no AI call, no cost
         return {"answer": NOT_FOUND, "sources": []}

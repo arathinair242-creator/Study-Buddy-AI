@@ -27,10 +27,13 @@ def save_chunks(chunks, batch_size=64):
             ids=[c["chunk_id"] for c in batch],
             documents=texts,
             embeddings=embed(texts),
-            metadatas=[{
+           
+                        metadatas=[{
                 "source": c["source"],
                 "page": c["page"],
                 "upload_type": c["upload_type"],
+                **({"concepts": "|".join(c["concepts"])} if c.get("concepts") else {}),
+                **({"prerequisites": "|".join(c["prerequisites"])} if c.get("prerequisites") else {}),
             } for c in batch],
         )
     return len(chunks)

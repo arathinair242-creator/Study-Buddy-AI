@@ -22,6 +22,13 @@ def get_client():
     return _client
 
 
+def _is_quota_exhausted(error):
+    message = str(error).lower()
+    return ("429" in message or "resource_exhausted" in message) and (
+        "quota" in message or "billing" in message
+    )
+
+
 def generate(prompt):
     """Try each model in order; retry once when it is busy. Returns (text, error_message)."""
     last_error = "no model tried"
@@ -35,6 +42,11 @@ def generate(prompt):
                 last_error = f"{model_name}: empty answer"
                 break
             except Exception as e:
+                if _is_quota_exhausted(e):
+                    return None, (
+                        f"{model_name}: Gemini API quota exhausted. "
+                        "Check the project's quota and billing before retrying."
+                    )
                 last_error = f"{model_name}: {type(e).__name__}: {str(e)[:150]}"
                 busy = "503" in str(e) or "429" in str(e) or "UNAVAILABLE" in str(e)
                 if busy and attempt == 0:

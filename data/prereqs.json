@@ -41,5 +41,82 @@
   "likert scale": [
     "descriptive statistics",
     "survey methodology"
+  ],
+  "e-business strategy": [
+    "business strategy",
+    "e-commerce fundamentals"
+  ],
+  "strategy process models": [
+    "strategic management"
+  ],
+  "environment scanning": [
+    "market analysis"
+  ],
+  "strategy development": [
+    "business vision",
+    "strategic management"
+  ],
+  "strategic analysis": [
+    "data collection",
+    "macro-environment",
+    "micro-environment",
+    "swot analysis"
+  ],
+  "e-commerce infrastructure": [
+    "e-commerce basics",
+    "it fundamentals"
+  ],
+  "e-commerce technical challenges": [
+    "e-commerce infrastructure",
+    "website performance"
+  ],
+  "website performance": [
+    "web development",
+    "web hosting"
+  ],
+  "web scalability": [
+    "cloud computing",
+    "network infrastructure"
+  ],
+  "e-commerce preparedness framework": [
+    "e-commerce",
+    "e-commerce basics",
+    "strategic planning"
+  ],
+  "e-commerce readiness assessment": [
+    "e-commerce fundamentals",
+    "project management basics"
+  ],
+  "digital sales planning": [
+    "e-commerce strategy",
+    "organizational structure"
+  ],
+  "digital sales strategy": [
+    "digital marketing",
+    "sales management"
+  ],
+  "gap analysis": [
+    "business analysis"
+  ],
+  "e-commerce strategy": [
+    "business strategy",
+    "digital marketing",
+    "e-commerce fundamentals",
+    "sales principles"
+  ],
+  "digital value proposition": [
+    "digital marketing",
+    "value proposition"
+  ],
+  "mobile optimization": [
+    "user experience",
+    "web design"
+  ],
+  "e-commerce website design": [
+    "e-commerce basics",
+    "user interface design"
+  ],
+  "loss function": [
+    "calculus"
   ]
 }

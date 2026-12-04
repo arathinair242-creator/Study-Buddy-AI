@@ -18,3 +18,6 @@ CHROMA_PATH = "data/chroma"
 COLLECTION = "notes_384"
 # If the best chunk is farther than this, the notes probably do not cover the question
 MAX_DISTANCE = 1.5
+
+# Models to try in order. If one is busy or missing, the next one is used.
+GEMINI_MODELS = ["gemini-3.5-flash", "gemini-3.7-flash", "gemini-3.8-flash"]

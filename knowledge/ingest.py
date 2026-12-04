@@ -39,6 +39,28 @@ def ingest_text_file(txt_path, source_name):
     chunks = make_chunks([{"text": text, "page": 1}], source_name, upload_type="handwritten")
     return save_chunks(chunks)
 
+def extract_handwriting_text(image_path):
+    """Read a photo and return the text WITHOUT saving anything.
+    Arathi shows this in an editable box. Returns {"text": "...", "error": None or message}."""
+    return read_handwriting(image_path)
+
+
+def save_reviewed_text(text, source_name):
+    """Save the student's corrected text into the library. Returns the number of chunks saved.
+    Same pipeline as a PDF: clean -> chunks -> embeddings -> Chroma."""
+    from knowledge.store import save_chunks, collection
+
+    text = clean(text or "").strip()
+    if not text:
+        return 0
+
+    # If this source was saved before, remove the old chunks first,
+    # so a shorter corrected text does not leave stale chunks behind.
+    collection.delete(where={"source": source_name})
+
+    chunks = make_chunks([{"text": text, "page": 1}], source_name, upload_type="handwritten")
+    return save_chunks(chunks)
+
 
 # Step A: python -m knowledge.ingest ocr data/samples/hand_page1.jpeg
 # Step B: review and correct the text

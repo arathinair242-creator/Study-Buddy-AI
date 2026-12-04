@@ -16,3 +16,5 @@ CHROMA_PATH = "data/chroma"
 # The 384 in the name is on purpose: this library only accepts 384-number vectors.
 # If you ever change EMBED_MODEL, change this name too and re-add all documents.
 COLLECTION = "notes_384"
+# If the best chunk is farther than this, the notes probably do not cover the question
+MAX_DISTANCE = 1.5

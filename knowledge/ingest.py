@@ -61,6 +61,54 @@ def save_reviewed_text(text, source_name):
     chunks = make_chunks([{"text": text, "page": 1}], source_name, upload_type="handwritten")
     return save_chunks(chunks)
 
+MAX_FILE_MB = 20
+PDF_EXT = {".pdf"}
+SLIDE_EXT = {".pptx"}
+IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp"}
+
+
+def ingest(file_path):
+    """One call for any upload. Returns {"chunks_saved": n, "source": name, "error": None or message}.
+    PDF and slides are saved directly. Photos are only read here; use
+    extract_handwriting_text + save_reviewed_text if the student should review the text first."""
+    from knowledge.parse import read_pdf, read_pptx
+    from knowledge.store import save_chunks, collection
+
+    source = os.path.basename(file_path)
+    ext = os.path.splitext(file_path)[1].lower()
+
+    def fail(message):
+        return {"chunks_saved": 0, "source": source, "error": message}
+
+    if not os.path.exists(file_path):
+        return fail(f"File not found: {file_path}")
+    if os.path.getsize(file_path) > MAX_FILE_MB * 1024 * 1024:
+        return fail(f"This file is larger than {MAX_FILE_MB} MB. Please upload a smaller one.")
+
+    try:
+        if ext in PDF_EXT:
+            pages, upload_type = read_pdf(file_path), "typed"
+            if not pages:
+                return fail("No text found in this PDF. It may be a scanned file. "
+                            "Try uploading photos of the pages instead.")
+        elif ext in SLIDE_EXT:
+            pages, upload_type = read_pptx(file_path), "typed"
+            if not pages:
+                return fail("No text found in these slides.")
+        elif ext in IMAGE_EXT:
+            result = read_handwriting(file_path)
+            if result["error"]:
+                return fail(result["error"])
+            pages, upload_type = [{"text": clean(result["text"]), "page": 1}], "handwritten"
+        else:
+            return fail(f"Unsupported file type '{ext}'. Use PDF, PPTX, JPG, PNG or WEBP.")
+    except Exception as e:
+        return fail(f"Could not read this file ({type(e).__name__}). It may be damaged.")
+
+    collection.delete(where={"source": source})      # replace old version, no stale chunks
+    chunks = make_chunks(pages, source, upload_type=upload_type)
+    return {"chunks_saved": save_chunks(chunks), "source": source, "error": None}
+
 
 # Step A: python -m knowledge.ingest ocr data/samples/hand_page1.jpeg
 # Step B: review and correct the text

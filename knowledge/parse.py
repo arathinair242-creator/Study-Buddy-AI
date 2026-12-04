@@ -18,8 +18,35 @@ def read_pdf(path):
     doc.close()
     return pages
 
+def read_pptx(path):
+    """Open a PowerPoint file and return one entry per slide: [{"text": "...", "page": 1}, ...]
+    The slide number is used as the page number."""
+    if not os.path.exists(path):
+        raise FileNotFoundError(f"File not found: {path}")
+
+    from pptx import Presentation
+
+    prs = Presentation(path)
+    pages = []
+    for number, slide in enumerate(prs.slides, start=1):
+        parts = []
+        for shape in slide.shapes:
+            if shape.has_text_frame:
+                parts.append(shape.text_frame.text)
+            if getattr(shape, "has_table", False) and shape.has_table:
+                for row in shape.table.rows:
+                    parts.append(" ".join(cell.text for cell in row.cells))
+        if slide.has_notes_slide:
+            parts.append(slide.notes_slide.notes_text_frame.text)
+        text = "\n".join(p.strip() for p in parts if p and p.strip())
+        if text:
+            pages.append({"text": text, "page": number})
+    return pages
+
 
 # This block only runs when you start the file directly, so we can test it.
+
+
 if __name__ == "__main__":
     import sys
     path = sys.argv[1]

@@ -1,0 +1,17 @@
+[
+  {
+    "image": "data/samples/hand_page1.jpeg",
+    "ocr_file": "data/ocr/hand_page1.txt",
+    "ground_truth": "Q1) Explain OSI Reference model with neat labeled diagram. -> OSI stands for open system Interconnection is a reference model that describes how information from a software application in one computer moves through a physical medium to the software application in another computer . OSI consists of seven layers, and each layer performs a particular network function. . OSI model was developed by the International Organization for Standardization (ISO) in 1984, and it is now considered as a architechural model for the inter-computer communication. . OSI model divides the whole task into seven smaller and manageable task. Each layer is assigned a particular task . Each layer is self contained, so that task assigned to each layer can be performed independently. . The OSI model is divided into two parts upper layers and lower layers. . The upper layer of the OSI model mainly deals with the application related issues, and they are implemented only in the software. . The application layer is closed to the end user. Both the end user and the application layer interact with the software application. An upper layer refer to the layer just above"
+  },
+  {
+    "image": "data/samples/hand_page2.jpeg",
+    "ocr_file": "data/ocr/hand_page2.txt",
+    "ground_truth": "Date: Q2) Comparison between wired and wireless network. parameter Wired Network Wireless Network 1. Definition A network that uses physical cables (ethernet, fiber optic) to connect devices A network that uses radio waves (Wi-Fi, bluetooth) to connect devices without cables 2. Transmission media Twisted pair cable, coaxial cable, optical fiber Radio waves, infrared microwave 3. speed Generally fast and more stable Usually slower than wired (depends on signal strength) 4. Reliability More reliable, less interference. less reliable, signal interference possible 5. Installation Requires cable installation (complex in large areas Easy to install, no cables required 6. Mobility Limited mobility (device fixed to cable) High mobility (can move freely with range) 7. security More secure (physical access needed) less secure (can be hacked if not protect"
+  },
+  {
+    "image": "data/samples/hand_page3.jpeg",
+    "ocr_file": "data/ocr/hand_page3.txt",
+    "ground_truth": "PCE (Autonomous) Q3) Explain with suitable diagram go back-N arq with advantages and disadvantages -> Go-Back-N ARQ (Automatic Repeat request) is a sliding window protocol used for error control in data transmission. In this method, the sender can send multiple frames (up to window size N) without waiting for acknowledgment. If an error is detected in one frame, the sender goes back and retransmits the frame and all subsequent frames Working of Go-Back-N ARQ 1. sender sends multiple frames continuously 2. Receiver only accepts frames in order 3. If a frame is lost or damaged. Receiver discards that frame and all following frames Receiver sends Ack for last correctly received frame 4. sender retransmit the lost frame and all frames after it"
+  }
+]

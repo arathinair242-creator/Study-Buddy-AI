@@ -1,0 +1,122 @@
+[
+  {
+    "id": "q01",
+    "question": "What study examines the 7 Ps of retail marketing for Madharsha showroom in Chennai?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q02",
+    "question": "What is the frequency distribution of educational qualification among respondents (HSc, UG, PG)?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 3
+  },
+  {
+    "id": "q03",
+    "question": "Which two Ps received the highest rank and dominate the success of Madharsha showroom?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 5
+  },
+  {
+    "id": "q04",
+    "question": "Which statistical methods like Correlation, Regression Analysis, T-test and PCA were used in the influencer marketing study?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 7
+  },
+  {
+    "id": "q05",
+    "question": "Who authored the case study unravelling the success of Flipkart's e-commerce journey?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 11
+  },
+  {
+    "id": "q06",
+    "question": "Why did Flipkart briefly adopt an unconventional app-only strategy?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 12
+  },
+  {
+    "id": "q07",
+    "question": "How did Flipkart's acquisition of eKart Logistics improve its delivery capabilities?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 14
+  },
+  {
+    "id": "q08",
+    "question": "How does seller dependence on third-party sellers affect Flipkart's product quality?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 15
+  },
+  {
+    "id": "q09",
+    "question": "How do Snapdeal and Paytm Mall compete with Flipkart and Amazon?",
+    "expected_source": "typed_chapter1.pdf",
+    "expected_page": 16
+  },
+  {
+    "id": "q10",
+    "question": "What should a management team agree on in strategy process models for e-business before developing a strategy?",
+    "expected_source": "typed_chapter2.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "q11",
+    "question": "What are the elements of an e-commerce strategy such as business objectives, simplicity, and compliance?",
+    "expected_source": "typed_chapter2.pdf",
+    "expected_page": 10
+  },
+  {
+    "id": "q12",
+    "question": "Why must a mobile e-commerce site load quickly without broken links or missing images?",
+    "expected_source": "typed_chapter2.pdf",
+    "expected_page": 16
+  },
+  {
+    "id": "q13",
+    "question": "Why should you reduce the number of steps in the checkout process?",
+    "expected_source": "typed_chapter2.pdf",
+    "expected_page": 18
+  },
+  {
+    "id": "q14",
+    "question": "How do SSL certificates provide encrypted communication as an ecommerce security measure?",
+    "expected_source": "typed_chapter2.pdf",
+    "expected_page": 20
+  },
+  {
+    "id": "q15",
+    "question": "How does regular penetration testing help identify security risks in ecommerce applications?",
+    "expected_source": "typed_chapter2.pdf",
+    "expected_page": 25
+  },
+  {
+    "id": "q16",
+    "question": "What are the three segments Amazon.com operates through in its industry profile?",
+    "expected_source": "typed_chapter2.pdf",
+    "expected_page": 29
+  },
+  {
+    "id": "q17",
+    "question": "When was Amazon.com incorporated in Washington and what is its Whole Foods and Alexa product line?",
+    "expected_source": "typed_chapter2.pdf",
+    "expected_page": 32
+  },
+  {
+    "id": "q18",
+    "question": "Explain the OSI reference model, who developed it in 1984, and how its seven layers work.",
+    "expected_source": "hand_page1.jpeg",
+    "expected_page": 1
+  },
+  {
+    "id": "q19",
+    "question": "Compare wired and wireless networks in terms of transmission media, mobility, and security.",
+    "expected_source": "hand_page2.jpeg",
+    "expected_page": 1
+  },
+  {
+    "id": "q20",
+    "question": "How does Go-Back-N ARQ sliding window protocol handle a lost or damaged frame?",
+    "expected_source": "hand_page3.jpeg",
+    "expected_page": 1
+  }
+]

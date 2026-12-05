@@ -223,7 +223,10 @@ __marimo__/
 .streamlit/secrets.toml
 
 data/chroma/
-
+data/*.db
 data/samples/
+data/classroom/
+credentials.json
+token.json
 
 data/ocr/

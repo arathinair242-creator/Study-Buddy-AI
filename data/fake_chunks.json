@@ -1,0 +1,92 @@
+[
+  {
+    "chunk_id": "doc1_p1_c1",
+    "text": "A derivative measures the instantaneous rate of change of a function with respect to its input. For f(x) = x^2, the derivative f'(x) = 2x gives the slope of the tangent line at any point x.",
+    "source": "ML_notes.pdf",
+    "page": 1,
+    "upload_type": "pdf",
+    "concepts": ["derivatives"],
+    "prerequisites": []
+  },
+  {
+    "chunk_id": "doc1_p2_c1",
+    "text": "Partial derivatives extend derivatives to multivariable functions f(w1, w2). The gradient vector collects all partial derivatives and points in the direction of steepest ascent.",
+    "source": "ML_notes.pdf",
+    "page": 2,
+    "upload_type": "pdf",
+    "concepts": ["derivatives"],
+    "prerequisites": []
+  },
+  {
+    "chunk_id": "doc1_p3_c1",
+    "text": "A loss function quantifies how far model predictions are from the true target values. Mean Squared Error (MSE) is commonly used for regression, while Cross-Entropy Loss is used for classification.",
+    "source": "ML_notes.pdf",
+    "page": 3,
+    "upload_type": "pdf",
+    "concepts": ["loss function"],
+    "prerequisites": []
+  },
+  {
+    "chunk_id": "doc1_p3_c2",
+    "text": "Minimizing the loss function is the central goal when training supervised machine learning models, because lower loss indicates predictions closer to ground truth.",
+    "source": "ML_notes.pdf",
+    "page": 3,
+    "upload_type": "pdf",
+    "concepts": ["loss function"],
+    "prerequisites": []
+  },
+  {
+    "chunk_id": "doc1_p4_c1",
+    "text": "Gradient descent is an iterative optimization algorithm used to minimize a loss function. It updates parameters in the opposite direction of the gradient: theta = theta - alpha * grad(L).",
+    "source": "ML_notes.pdf",
+    "page": 4,
+    "upload_type": "handwritten",
+    "concepts": ["gradient descent"],
+    "prerequisites": ["derivatives", "loss function"]
+  },
+  {
+    "chunk_id": "doc1_p4_c2",
+    "text": "In gradient descent, the negative gradient points toward the steepest decrease of the loss surface. Batch, stochastic (SGD), and mini-batch gradient descent differ by how many samples compute each update.",
+    "source": "ML_notes.pdf",
+    "page": 4,
+    "upload_type": "handwritten",
+    "concepts": ["gradient descent"],
+    "prerequisites": ["derivatives", "loss function"]
+  },
+  {
+    "chunk_id": "doc1_p5_c1",
+    "text": "The learning rate alpha controls the step size during gradient descent. Too large a learning rate causes divergence or oscillation; too small a value leads to very slow convergence.",
+    "source": "ML_notes.pdf",
+    "page": 5,
+    "upload_type": "pdf",
+    "concepts": ["learning rate"],
+    "prerequisites": ["gradient descent"]
+  },
+  {
+    "chunk_id": "doc1_p6_c1",
+    "text": "Linear regression predicts a continuous target y_hat = w^T x + b. Its weights w and bias b are learned by minimizing Mean Squared Error using gradient descent or the normal equation.",
+    "source": "ML_notes.pdf",
+    "page": 6,
+    "upload_type": "pdf",
+    "concepts": ["linear regression"],
+    "prerequisites": ["loss function", "gradient descent"]
+  },
+  {
+    "chunk_id": "doc1_p7_c1",
+    "text": "The chain rule computes the derivative of a composite function f(g(x)) as f'(g(x)) * g'(x). It allows error gradients to propagate backward through layered neural networks.",
+    "source": "ML_notes.pdf",
+    "page": 7,
+    "upload_type": "pdf",
+    "concepts": ["chain rule"],
+    "prerequisites": ["derivatives"]
+  },
+  {
+    "chunk_id": "doc1_p8_c1",
+    "text": "Backpropagation applies the chain rule layer by layer from output to input to compute gradients of the loss function with respect to every weight in a neural network.",
+    "source": "ML_notes.pdf",
+    "page": 8,
+    "upload_type": "pdf",
+    "concepts": ["backpropagation"],
+    "prerequisites": ["derivatives", "chain rule", "gradient descent"]
+  }
+]
